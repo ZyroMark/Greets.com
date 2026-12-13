@@ -689,3 +689,80 @@ select.input { appearance: none; cursor: pointer; }
 .preview-bar .container { display: flex; align-items: center; gap: .6rem; padding-top: .55rem; padding-bottom: .55rem; }
 .preview-bar .ico { flex: none; width: 18px; height: 18px; color: #d4ff3f; }
 .preview-bar strong { font-weight: 500; color: #fff; }
+
+/* ---------- Splash: first-visit logo intro and repeat loader ---------- */
+html.splash-on body > *:not(.splash) { visibility: hidden; }
+html.splash-on.splash-intro, html.splash-on.splash-intro body { background: #06130b; }
+html.splash-on { overflow: hidden; }
+
+.splash {
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem;
+    transition: opacity .5s var(--ease);
+}
+.splash--intro { background: radial-gradient(ellipse at 50% 45%, #0f2a17 0%, #06130b 62%, #030a06 100%); cursor: pointer; }
+.splash--loader { background: #fff; }
+.splash.out { opacity: 0; pointer-events: none; }
+
+.splash-svg { width: min(82vw, 640px); height: auto; overflow: visible; }
+.splash-svg text { font-family: var(--font); font-weight: 500; letter-spacing: -.01em; }
+.splash-outline { fill: none; stroke: #d4ff3f; stroke-width: 1.1; opacity: 0; }
+.splash-fill { fill: #d4ff3f; }
+.splash-glow { opacity: .85; }
+.splash-beam { opacity: 0; mix-blend-mode: screen; }
+.splash-orb { fill: #fbffe6; filter: drop-shadow(0 0 6px #f4ffd0); }
+.splash-orb, .splash-orb-glow { transform-box: fill-box; transform-origin: center; }
+
+.splash-tag {
+    color: #cfe9d6; font-size: clamp(.9rem, 2.4vw, 1.1rem); font-weight: 300; letter-spacing: .02em;
+    opacity: 0; transform: translateY(8px); transition: opacity .6s var(--ease), transform .6s var(--ease);
+}
+.splash-tag.in { opacity: 1; transform: none; }
+.splash-skip {
+    position: absolute; right: 1.4rem; bottom: 1.4rem;
+    background: rgba(255, 255, 255, .06); color: #cfe9d6; border: 1px solid rgba(212, 255, 63, .25);
+    border-radius: var(--pill); padding: .45rem 1rem; font: inherit; font-size: .82rem; cursor: pointer;
+}
+.splash-skip:hover { background: rgba(212, 255, 63, .14); }
+
+/* The loader: the Greets mark breathing, wobbling and turning, with bubbles. */
+.ld { position: relative; width: 76px; height: 76px; }
+.ld-turn { width: 100%; height: 100%; animation: ldTurn 3.4s cubic-bezier(.45, 0, .55, 1) infinite; }
+.ld-wobble { width: 100%; height: 100%; animation: ldWobble 1.7s ease-in-out infinite; }
+.ld-mark { display: block; width: 100%; height: 100%; filter: drop-shadow(0 10px 22px rgba(22, 163, 74, .28)); }
+.ld-g { animation: ldTurnG 3.4s cubic-bezier(.45, 0, .55, 1) infinite; }
+.ld-bubbles { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.ld-bubble {
+    position: absolute; border-radius: 50%; opacity: 0;
+    animation: ldPop .9s cubic-bezier(.22, .68, .3, 1) forwards;
+}
+/* Breathing and a soft squash, so the tile reads as alive rather than spinning. */
+@keyframes ldWobble {
+    0%, 100% { transform: rotate(-5deg) scale(1, 1); }
+    25% { transform: rotate(0deg) scale(1.05, .95); }
+    50% { transform: rotate(5deg) scale(1, 1); }
+    75% { transform: rotate(0deg) scale(.96, 1.04); }
+}
+/* Now and then it turns away and back, and the G is hidden while it faces away. */
+@keyframes ldTurn {
+    0%, 52% { transform: scaleX(1); }
+    60% { transform: scaleX(.08); }
+    68%, 82% { transform: scaleX(1); }
+    90% { transform: scaleX(.08); }
+    98%, 100% { transform: scaleX(1); }
+}
+@keyframes ldTurnG {
+    0%, 59% { opacity: 1; }
+    60%, 89% { opacity: 0; }
+    90%, 100% { opacity: 1; }
+}
+@keyframes ldPop {
+    0% { opacity: 0; transform: scale(0); }
+    25% { opacity: .95; transform: scale(1.15); }
+    60% { opacity: .85; transform: scale(1); }
+    100% { opacity: 0; transform: scale(.6) translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ld-turn, .ld-wobble, .ld-g { animation: none; }
+}
