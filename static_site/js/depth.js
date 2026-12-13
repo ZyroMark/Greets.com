@@ -19,6 +19,7 @@
 
 (function () {
     var BASE = "/img/greets/";
+    var V = "?v=2";        /* bump when the photo files change, so cached copies refresh */
     var ZOOM = 1.06;       /* headroom so displaced samples stay inside the photo */
     var STRENGTH = 0.035;  /* how far, in photo widths, the depth layers travel */
     var FOCUS = 0.45;      /* depth that stays still */
@@ -65,9 +66,9 @@
         fig.innerHTML =
             '<div class="depth-shade" aria-hidden="true"></div>' +
             '<div class="depth-frame" aria-hidden="true">' +
-                '<img class="depth-img" src="' + BASE + name + '.jpg" alt="" loading="lazy" decoding="async">' +
+                '<img class="depth-img" src="' + BASE + name + '.jpg' + V + '" alt="" loading="lazy" decoding="async">' +
             "</div>" +
-            (pop[0] ? '<div class="depth-popwrap" aria-hidden="true"><img class="depth-pop" src="' + BASE + name + '-fg.webp" alt="" loading="lazy" decoding="async"></div>' : "");
+            (pop[0] ? '<div class="depth-popwrap" aria-hidden="true"><img class="depth-pop" src="' + BASE + name + '-fg.webp' + V + '" alt="" loading="lazy" decoding="async"></div>' : "");
 
         /* Outside the frame the cutout is free; on the other sides it stops at the frame. */
         var pw = fig.querySelector(".depth-popwrap");
@@ -148,7 +149,7 @@
         card.start = function () {
             if (card.started) return;
             card.started = true;
-            Promise.all([loadImage(BASE + card.name + ".jpg"), loadImage(BASE + card.name + "-depth.jpg")])
+            Promise.all([loadImage(BASE + card.name + ".jpg" + V), loadImage(BASE + card.name + "-depth.jpg" + V)])
                 .then(function (imgs) {
                     tex(0, imgs[0]);
                     tex(1, imgs[1]);
