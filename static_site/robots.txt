@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /meet
+Disallow: /auth
+
+Sitemap: https://greets-com.vercel.app/sitemap.xml

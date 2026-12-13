@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
             '<div class="panel center" style="padding:4.5rem 1.5rem;">' +
                 '<h2 class="h2" style="font-size:1.7rem;">We could not find that profile</h2>' +
                 '<p class="muted mt-2">It may have been taken down, or the link is wrong.</p>' +
-                '<a href="dashboard.html" class="btn btn-primary mt-6">Browse everyone</a>' +
+                '<a href="/dashboard" class="btn btn-primary mt-6">Browse everyone</a>' +
             "</div>";
         return;
     }
@@ -34,10 +34,10 @@ function firstName() {
 
 function renderProfile() {
     el("profileRoot").innerHTML =
-        '<div class="p-cover"><img src="' + G.photo + '" alt="" onerror="this.style.display=\'none\'"></div>' +
+        '<div class="p-cover"><img src="' + G.photo + '" alt="" data-fallback-hide></div>' +
 
         '<div class="p-head">' +
-            '<img class="p-avatar" src="' + G.photo + '" alt="' + esc(G.name) + '" onerror="this.src=FALLBACK_IMG">' +
+            '<img class="p-avatar" src="' + G.photo + '" alt="' + esc(G.name) + '">' +
             '<div class="p-id">' +
                 "<h1>" + esc(G.name) + '<span class="verified" title="Identity verified">' + ico("check") + "</span></h1>" +
                 '<p class="muted row gap-2" style="display:flex;">' + ico("pin") + esc(G.category) + " in " + esc(G.country) + "</p>" +
@@ -75,7 +75,7 @@ function renderProfile() {
                     '<ul class="list-check">' +
                         "<li>" + ico("check") + "<span>The call opens inside Greets at the time you agree. There is nothing to install.</span></li>" +
                         "<li>" + ico("check") + "<span>No phone numbers, addresses or outside apps are shared by either side.</span></li>" +
-                        "<li>" + ico("check") + "<span>You are charged when you book. If " + firstName() + " does not show up, you get all of it back.</span></li>" +
+                        "<li>" + ico("check") + "<span>You are charged once " + firstName() + " accepts. If " + firstName() + " does not show up, you get all of it back.</span></li>" +
                         "<li>" + ico("check") + "<span>Greets is not a dating service. Anything sexual ends the meet and the account.</span></li>" +
                     "</ul>" +
                     '<button class="btn btn-danger btn-sm mt-6" id="reportBtn">' + ico("flag") + "Report " + firstName() + "</button>" +
@@ -180,7 +180,7 @@ function confirmBooking() {
     /* Booking needs an account, so send them to sign in and come back. */
     if (!Session.isIn()) {
         sessionStorage.setItem("greets.next", location.href);
-        location.href = "auth.html";
+        location.href = "/auth";
         return;
     }
 
@@ -206,14 +206,14 @@ function confirmBooking() {
                 " on " + call + " waiting to be accepted." +
             "</p>" +
             '<div class="price-row" style="text-align:left;">' +
-                '<div><div class="stat-l">Held for this meet</div><div class="muted" style="font-size:.82rem;">Released after the call</div></div>' +
+                '<div><div class="stat-l">Charged if accepted</div><div class="muted" style="font-size:.82rem;">Nothing is charged in this preview</div></div>' +
                 '<div class="price-total grad-text">$' + price + "</div>" +
             "</div>" +
             '<div class="notice mt-6" style="text-align:left;">' + ico("phoneOff") +
                 "<span>The call opens inside Greets. You will never see or need a phone number.</span>" +
             "</div>" +
             '<p class="hint mt-6">Reference ' + esc(booking.ref) + ". Track it on your dashboard.</p>" +
-            '<a href="dashboard.html" class="btn btn-primary full mt-4">Back to my meets</a>' +
+            '<a href="/dashboard" class="btn btn-primary full mt-4">Back to my meets</a>' +
         "</div>";
 
     window.scrollTo({ top: 0, behavior: "smooth" });

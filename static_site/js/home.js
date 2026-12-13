@@ -74,7 +74,7 @@ function renderSides() {
                 "<p>The person being met. Set your own rate, say whether you want video or voice, and pick the hours you are free. " +
                 "You keep control of who you accept. Musicians, athletes, actors, founders, creators and anyone else with something people want to hear.</p>" +
             "</div>" +
-            '<a href="auth.html#join" class="btn btn-solid btn-sm mt-6" style="align-self:flex-start;">Become a Greetie' + ico("arrowRight") + "</a>" +
+            '<a href="/auth#join" class="btn btn-solid btn-sm mt-6" style="align-self:flex-start;">Become a Greetie' + ico("arrowRight") + "</a>" +
         "</div>" +
 
         '<div class="tile tile-tall b-3">' +
@@ -84,7 +84,7 @@ function renderSides() {
                 "<p>The fan doing the booking. Browse who is available, choose ten minutes for a quick hello or two hours to really get into something, and pay once. " +
                 "You sign up under a username, so your real name is never shown to anyone.</p>" +
             "</div>" +
-            '<a href="dashboard.html" class="btn btn-solid btn-sm mt-6" style="align-self:flex-start;">Find someone to meet' + ico("arrowRight") + "</a>" +
+            '<a href="/dashboard" class="btn btn-solid btn-sm mt-6" style="align-self:flex-start;">Find someone to meet' + ico("arrowRight") + "</a>" +
         "</div>";
 }
 
@@ -118,15 +118,6 @@ function renderFeatured() {
     var host = el("featured");
     if (!host) return;
     host.innerHTML = GREETIES.slice(0, 4).map(greetieCard).join("");
-    bindCards(host);
-}
-
-function bindCards(host) {
-    Array.prototype.forEach.call(host.querySelectorAll(".g-card"), function (card) {
-        card.addEventListener("click", function () {
-            location.href = "profile.html?id=" + card.getAttribute("data-id");
-        });
-    });
 }
 
 /* ---------- Map ---------- */
@@ -180,20 +171,17 @@ function renderNodes() {
         var x = padX + cw * (i % cols) + cw / 2 + (Math.random() - 0.5) * cw * 0.42;
         var y = padY + ch * Math.floor(i / cols) + ch / 2 + (Math.random() - 0.5) * ch * 0.42;
 
-        var node = document.createElement("div");
+        var node = document.createElement("a");
         node.className = "map-node";
+        node.href = "/profile?id=" + g.id;
         node.style.left = x + "px";
         node.style.top = y + "px";
         node.innerHTML =
-            '<img src="' + g.photo + '" alt="' + esc(g.name) + '" onerror="this.src=FALLBACK_IMG">' +
+            '<img src="' + g.photo + '" alt="">' +
             '<div class="node-info">' +
                 '<span class="node-name">' + esc(g.name) + "</span>" +
                 '<span class="node-cat">' + esc(g.category) + " in " + esc(g.country) + "</span>" +
             "</div>";
-        node.addEventListener("click", function () {
-            location.href = "profile.html?id=" + g.id;
-        });
-
         container.appendChild(node);
         placed.push({ x: x, y: y });
     });

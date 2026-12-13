@@ -121,7 +121,7 @@ function settledRow(b) {
    same way into the meet room. */
 function joinBtn(b) {
     if (b.status !== "accepted") return "";
-    return '<a class="btn btn-primary btn-sm" href="meet.html?ref=' + encodeURIComponent(b.ref) + '">' +
+    return '<a class="btn btn-primary btn-sm" href="/meet?ref=' + encodeURIComponent(b.ref) + '">' +
         ico(b.call === "voice" ? "mic" : "video") + "Join meet</a>";
 }
 
@@ -167,7 +167,7 @@ function statusChip(status) {
 function buildFilters() {
     var host = el("filters");
     host.innerHTML = CATEGORIES.map(function (c) {
-        return '<button class="filter' + (c === activeCat ? " active" : "") + '" data-cat="' + c + '">' + c + "</button>";
+        return '<button type="button" class="filter' + (c === activeCat ? " active" : "") + '" data-cat="' + esc(c) + '" aria-pressed="' + (c === activeCat) + '">' + esc(c) + "</button>";
     }).join("");
 
     Array.prototype.forEach.call(host.querySelectorAll(".filter"), function (btn) {
@@ -175,6 +175,7 @@ function buildFilters() {
             activeCat = btn.getAttribute("data-cat");
             Array.prototype.forEach.call(host.querySelectorAll(".filter"), function (b) {
                 b.classList.toggle("active", b === btn);
+                b.setAttribute("aria-pressed", b === btn ? "true" : "false");
             });
             render();
         });
@@ -211,10 +212,4 @@ function render() {
     el("resultCount").textContent = list.length + (list.length === 1 ? " person" : " people");
 
     grid.innerHTML = list.map(greetieCard).join("");
-
-    Array.prototype.forEach.call(grid.querySelectorAll(".g-card"), function (card) {
-        card.addEventListener("click", function () {
-            location.href = "profile.html?id=" + card.getAttribute("data-id");
-        });
-    });
 }

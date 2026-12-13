@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ME = Session.get();
     if (!ME) {
         sessionStorage.setItem("greets.next", location.href);
-        location.replace("auth.html");
+        location.replace("/auth");
         return;
     }
 
@@ -88,7 +88,7 @@ function lobby() {
 
     el("meetBar").innerHTML =
         '<button class="btn btn-primary" id="ask">' + ico("shield") + "Allow " + kit + "</button>" +
-        '<a class="btn btn-ghost" href="dashboard.html">' + ico("arrowLeft") + "Back</a>";
+        '<a class="btn btn-ghost" href="/dashboard">' + ico("arrowLeft") + "Back</a>";
 
     el("meetFoot").innerHTML = note("lock",
         "Nothing is recorded, and no phone numbers are exchanged. Report anyone in one tap during the meet.");
@@ -173,7 +173,7 @@ function blocked(title, body, offerVoice) {
     el("meetBar").innerHTML =
         '<button class="btn btn-primary" id="retry">' + ico("refresh") + "Try again</button>" +
         (offerVoice ? '<button class="btn btn-ghost" id="voice">' + ico("mic") + "Join on voice</button>" : "") +
-        '<a class="btn btn-ghost" href="dashboard.html">Back</a>';
+        '<a class="btn btn-ghost" href="/dashboard">Back</a>';
 
     el("retry").addEventListener("click", ask);
 
@@ -267,7 +267,7 @@ function remoteFace() {
     if (ME.role === "greetie") {
         return '<div class="anon-face">' + ico("user") + "</div>";
     }
-    return G ? '<img src="' + G.photo + '" alt="" onerror="this.src=FALLBACK_IMG">' : "";
+    return G ? '<img src="' + G.photo + '" alt="">' : "";
 }
 
 function clock() {
@@ -299,7 +299,7 @@ function ended(why) {
         "</div></div>";
 
     el("meetBar").innerHTML =
-        '<a class="btn btn-primary" href="dashboard.html">' + ico("arrowLeft") + "Back to dashboard</a>" +
+        '<a class="btn btn-primary" href="/dashboard">' + ico("arrowLeft") + "Back to dashboard</a>" +
         '<button class="btn btn-ghost" id="again">' + ico("refresh") + "Rejoin</button>";
 
     el("meetFoot").innerHTML = "";
@@ -315,7 +315,7 @@ function dead(title, body) {
             "<h3>" + esc(title) + "</h3><p>" + esc(body) + "</p>" +
         "</div></div>";
     el("meetBar").innerHTML =
-        '<a class="btn btn-primary" href="dashboard.html">' + ico("arrowLeft") + "Back to dashboard</a>";
+        '<a class="btn btn-primary" href="/dashboard">' + ico("arrowLeft") + "Back to dashboard</a>";
 }
 
 /* ---------- Devices ---------- */

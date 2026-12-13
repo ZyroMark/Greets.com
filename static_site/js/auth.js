@@ -8,7 +8,7 @@ var siRole = "greeter";
 
 document.addEventListener("DOMContentLoaded", function () {
     if (Session.isIn()) {
-        location.replace("dashboard.html");
+        location.replace("/dashboard");
         return;
     }
 
@@ -216,9 +216,9 @@ function wireJoin() {
 
 /* Where to land after auth. Booking sends people here and expects a way back. */
 function goNext() {
-    var next = sessionStorage.getItem("greets.next");
+    var next = safeNext(sessionStorage.getItem("greets.next"));
     sessionStorage.removeItem("greets.next");
-    location.href = next || "dashboard.html";
+    location.href = next || "/dashboard";
 }
 
 function isEmail(v) {

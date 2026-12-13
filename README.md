@@ -60,7 +60,7 @@ There is no build step. Serve the folder over HTTP so the pages can load each ot
 npx serve static_site
 ```
 
-Opening `static_site/index.html` straight from the file system also works, though a real HTTP origin behaves closer to production.
+Links use clean URLs (`/dashboard`, `/profile?id=3`), the same as production, so the site has to be served over HTTP. Opening the files straight from disk will not navigate correctly, and the meet room needs `https` or `localhost` to reach the camera anyway.
 
 ## Current state
 
@@ -70,6 +70,8 @@ Because there is no server, the sign in form asks which side you are on. Choosin
 
 No payment is taken, no call is placed, no report is delivered and no identity is verified. Those parts need a server.
 
+Because the public build has none of that yet, every page carries a preview notice saying so, the report dialog says plainly that reports are not sent, and the booking confirmation says nothing is charged. Remove those notices only once the real services behind them exist. The notice lives in `buildPreviewBar()` in `js/app.js`.
+
 ## What comes next
 
 - A backend for accounts, profiles and sessions, replacing the browser storage stand in.
@@ -78,6 +80,16 @@ No payment is taken, no call is placed, no report is delivered and no identity i
 - The video and voice calling layer.
 - Delivering reports to a safety team and the tooling for them to act on one.
 - Availability and scheduling, so a booking lands on a real calendar slot.
+
+## Hosting
+
+`vercel.json` sets the output directory, clean URLs and the response headers:
+
+- A Content Security Policy that only allows scripts from the site itself, styles and fonts from Google Fonts, and photos from `i.pravatar.cc`. There is no inline script anywhere, including inline event handlers, so keep it that way or the policy will block it. If profile photos move to another host, add it to `img-src`.
+- `Permissions-Policy` allowing the camera and microphone for this origin only, which the meet room needs.
+- `X-Frame-Options`, `nosniff`, a referrer policy and cache lifetimes for the static assets.
+
+`404.html` is served for unknown paths, and `robots.txt` and `sitemap.xml` sit at the root. If the site moves to its own domain, update the absolute `greets-com.vercel.app` URLs in the page heads, `robots.txt` and `sitemap.xml`.
 
 ## Deployment
 

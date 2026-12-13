@@ -305,9 +305,9 @@ var STATUS_LABEL = {
 function greetieCard(g, i) {
     var delay = typeof i === "number" ? ' style="animation-delay:' + (i * 0.05).toFixed(2) + 's"' : "";
     return (
-        '<article class="g-card rise" data-id="' + g.id + '"' + delay + ">" +
+        '<a class="g-card rise" href="/profile?id=' + g.id + '" data-id="' + g.id + '"' + delay + ">" +
             '<div class="g-media">' +
-                '<img src="' + g.photo + '" alt="' + esc(g.name) + '" loading="lazy" onerror="this.src=FALLBACK_IMG">' +
+                '<img src="' + g.photo + '" alt="" loading="lazy">' +
                 '<div class="g-shade"></div>' +
                 '<div class="g-badges">' +
                     (g.live ? '<span class="g-badge live"><span class="dot-live"></span>Available now</span>' : "") +
@@ -322,8 +322,21 @@ function greetieCard(g, i) {
                 '<div class="g-price">$' + priceFor(g, 10) + " <span>/ 10 min</span></div>" +
                 '<div class="g-rate">' + ico("star") + g.rating.toFixed(1) + "</div>" +
             "</div>" +
-        "</article>"
+        "</a>"
     );
+}
+
+/* Where to send someone after sign in. Only paths on this site are
+   accepted, so a stored value can never bounce a person somewhere else. */
+function safeNext(url) {
+    if (!url) return null;
+    try {
+        var u = new URL(url, location.origin);
+        if (u.origin !== location.origin) return null;
+        return u.pathname + u.search + u.hash;
+    } catch (e) {
+        return null;
+    }
 }
 
 /* ---------- Small DOM helpers ---------- */
