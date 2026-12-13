@@ -23,7 +23,7 @@ function greetUser() {
 
     if (user.role === "greetie") {
         var link = el("earnLink");
-        link.innerHTML = ico("wallet") + "You take bookings at $" + user.rate + " / 10 min";
+        link.innerHTML = ico("wallet") + "You take bookings at $" + user.rate + " / 5 min";
         link.className = "chip chip-grad";
         link.removeAttribute("href");
     }

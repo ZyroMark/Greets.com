@@ -12,7 +12,7 @@ This repository holds the front end. It is a static site built with plain HTML, 
 
 ## How a meet works
 
-Meets come in four lengths: 10 minutes, 30 minutes, 1 hour and 2 hours. The price follows the length, so the fan decides how much they want to spend. Longer meets carry a small discount, so a two hour booking is cheaper per minute than a ten minute one.
+Meets come in five lengths: 5 minutes, 10 minutes, 30 minutes, 1 hour and 2 hours. A Greetie sets one rate for 5 minutes and the price follows the length, so the fan decides how much they want to spend. Longer meets carry a small discount, so a two hour booking is cheaper per minute than a five minute one.
 
 Every call opens inside Greets. No phone numbers, addresses or outside apps are exchanged by either side at any point.
 

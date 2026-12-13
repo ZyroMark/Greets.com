@@ -11,7 +11,7 @@ var GREETIES = [
         name: "Sarah Jenkins",
         category: "Musician",
         country: "United Kingdom",
-        rate: 40,
+        rate: 20,
         rating: 4.9,
         meets: 214,
         response: 98,
@@ -26,7 +26,7 @@ var GREETIES = [
         name: "Michael Chen",
         category: "Founder",
         country: "Singapore",
-        rate: 65,
+        rate: 33,
         rating: 5.0,
         meets: 156,
         response: 100,
@@ -41,7 +41,7 @@ var GREETIES = [
         name: "Amara Diop",
         category: "Designer",
         country: "Senegal",
-        rate: 35,
+        rate: 18,
         rating: 4.8,
         meets: 302,
         response: 96,
@@ -56,7 +56,7 @@ var GREETIES = [
         name: "Lucas Silva",
         category: "Athlete",
         country: "Brazil",
-        rate: 50,
+        rate: 25,
         rating: 4.9,
         meets: 189,
         response: 94,
@@ -71,7 +71,7 @@ var GREETIES = [
         name: "Elena Rossi",
         category: "Chef",
         country: "Italy",
-        rate: 30,
+        rate: 15,
         rating: 4.7,
         meets: 421,
         response: 99,
@@ -86,7 +86,7 @@ var GREETIES = [
         name: "David Kim",
         category: "Creator",
         country: "South Korea",
-        rate: 45,
+        rate: 23,
         rating: 4.9,
         meets: 267,
         response: 97,
@@ -101,7 +101,7 @@ var GREETIES = [
         name: "Olivia Jones",
         category: "Actor",
         country: "United States",
-        rate: 70,
+        rate: 35,
         rating: 5.0,
         meets: 98,
         response: 92,
@@ -116,7 +116,7 @@ var GREETIES = [
         name: "Thabo Nkosi",
         category: "Producer",
         country: "South Africa",
-        rate: 38,
+        rate: 19,
         rating: 4.8,
         meets: 174,
         response: 95,
@@ -131,7 +131,7 @@ var GREETIES = [
         name: "Priya Raman",
         category: "Writer",
         country: "India",
-        rate: 28,
+        rate: 14,
         rating: 4.9,
         meets: 355,
         response: 100,
@@ -146,7 +146,7 @@ var GREETIES = [
         name: "Noah Fischer",
         category: "Gaming",
         country: "Germany",
-        rate: 25,
+        rate: 13,
         rating: 4.7,
         meets: 512,
         response: 93,
@@ -161,7 +161,7 @@ var GREETIES = [
         name: "Yuki Tanaka",
         category: "Photographer",
         country: "Japan",
-        rate: 42,
+        rate: 21,
         rating: 4.9,
         meets: 203,
         response: 98,
@@ -176,7 +176,7 @@ var GREETIES = [
         name: "Grace Mbeki",
         category: "Founder",
         country: "Kenya",
-        rate: 55,
+        rate: 28,
         rating: 5.0,
         meets: 121,
         response: 99,
@@ -190,13 +190,15 @@ var GREETIES = [
 
 var CATEGORIES = ["All", "Musician", "Founder", "Designer", "Athlete", "Chef", "Creator", "Actor", "Producer", "Writer", "Gaming", "Photographer"];
 
-/* Meet lengths. Longer meets carry a small discount, which is why the
-   per minute price is not flat across the four options. */
+/* Meet lengths. A Greetie's rate is the price of 5 minutes, and each
+   length is that many 5 minute units. Longer meets carry a small discount,
+   which is why the per minute price is not flat across the options. */
 var DURATIONS = [
-    { mins: 10, label: "10 minutes", units: 1, mult: 1.00, note: "A quick hello" },
-    { mins: 30, label: "30 minutes", units: 3, mult: 0.95, note: "Room for a real conversation" },
-    { mins: 60, label: "1 hour", units: 6, mult: 0.90, note: "Go deep on something" },
-    { mins: 120, label: "2 hours", units: 12, mult: 0.85, note: "The longest meet we offer" }
+    { mins: 5, label: "5 minutes", units: 1, mult: 1.00, note: "A quick hello" },
+    { mins: 10, label: "10 minutes", units: 2, mult: 1.00, note: "A question or two" },
+    { mins: 30, label: "30 minutes", units: 6, mult: 0.95, note: "Room for a real conversation" },
+    { mins: 60, label: "1 hour", units: 12, mult: 0.90, note: "Go deep on something" },
+    { mins: 120, label: "2 hours", units: 24, mult: 0.85, note: "The longest meet we offer" }
 ];
 
 var FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
@@ -212,7 +214,7 @@ function priceFor(greetie, mins) {
 /* "30 minutes" and "1 hour" back into a number the meet clock can count down. */
 function minutesOf(label) {
     var d = DURATIONS.filter(function (x) { return x.label === label; })[0];
-    return d ? d.mins : 10;
+    return d ? d.mins : 5;
 }
 
 function findGreetie(id) {
@@ -319,7 +321,7 @@ function greetieCard(g, i) {
                 "</div>" +
             "</div>" +
             '<div class="g-foot">' +
-                '<div class="g-price">$' + priceFor(g, 10) + " <span>/ 10 min</span></div>" +
+                '<div class="g-price">$' + priceFor(g, 5) + " <span>/ 5 min</span></div>" +
                 '<div class="g-rate">' + ico("star") + g.rating.toFixed(1) + "</div>" +
             "</div>" +
         "</a>"

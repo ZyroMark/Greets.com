@@ -25,7 +25,7 @@ function renderHeroBits() {
     if (tick) tick.innerHTML = ico("check");
 
     var stats = [
-        { icon: "clock", v: "10 min to 2 hrs", l: "You choose the length" },
+        { icon: "clock", v: "5 min to 2 hrs", l: "You choose the length" },
         { icon: "video", v: "Video or voice", l: "They choose the format" },
         { icon: "phoneOff", v: "In app only", l: "No phone numbers" }
     ];
@@ -81,7 +81,7 @@ function renderSides() {
             '<div>' +
                 '<div class="tile-ico">' + ico("heart", "ico-lg") + "</div>" +
                 "<h3>Greeters book the meet</h3>" +
-                "<p>The fan doing the booking. Browse who is available, choose ten minutes for a quick hello or two hours to really get into something, and pay once. " +
+                "<p>The fan doing the booking. Browse who is available, choose five minutes for a quick hello or two hours to really get into something, and pay once. " +
                 "You sign up under a username, so your real name is never shown to anyone.</p>" +
             "</div>" +
             '<a href="/dashboard" class="btn btn-solid btn-sm mt-6" style="align-self:flex-start;">Find someone to meet' + ico("arrowRight") + "</a>" +

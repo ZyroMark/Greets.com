@@ -1,7 +1,7 @@
 {
   "name": "Greets",
   "short_name": "Greets",
-  "description": "Pay to meet the people you follow. Book a video or voice meet from ten minutes up to two hours, entirely inside the app.",
+  "description": "Pay to meet the people you follow. Book a video or voice meet from five minutes up to two hours, entirely inside the app.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

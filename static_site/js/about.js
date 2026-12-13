@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
             span: "b-3", icon: "heart", grad: true,
             h: "If you want to meet someone",
             p: "You are a Greeter. Browse who is taking bookings, pick a length that fits your budget, and pay once. " +
-               "Ten minutes with a musician you have followed for years, an hour of portfolio notes from a designer, " +
+               "Five minutes with a musician you have followed for years, an hour of portfolio notes from a designer, " +
                "or a straight answer from a founder who has already done the thing you are about to try.",
             p2: "You sign up under a username. Your real name is never shown on your profile, in search, or to the person you book."
         },

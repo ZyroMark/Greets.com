@@ -114,11 +114,10 @@ function wireRateHint() {
     rate.addEventListener("input", function () {
         var v = parseInt(rate.value, 10);
         if (!v || v < 1) {
-            el("rateHint").textContent = "Set a rate for a 10 minute meet.";
+            el("rateHint").textContent = "Set a rate for a 5 minute meet.";
             return;
         }
-        /* Mirrors priceFor: 1 hour is 6 units with a 10 percent discount. */
-        el("rateHint").textContent = "A 1 hour meet would cost a Greeter about $" + Math.round(v * 6 * 0.9) + ".";
+        el("rateHint").textContent = "A 1 hour meet would cost a Greeter about $" + priceFor({ rate: v }, 60) + ".";
     });
 }
 
@@ -179,7 +178,7 @@ function wireJoin() {
                 return;
             }
             var rate = parseInt(el("jRate").value, 10);
-            if (!rate || rate < 5) { err.textContent = "Set a rate of at least $5 per 10 minutes."; return; }
+            if (!rate || rate < 3) { err.textContent = "Set a rate of at least $3 per 5 minutes."; return; }
         }
 
         if (!isEmail(email)) { err.textContent = "Enter a valid email address."; return; }
