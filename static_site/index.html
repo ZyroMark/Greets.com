@@ -27,8 +27,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=2">
-    <script src="/js/splash.js?v=2"></script>
+    <link rel="stylesheet" href="css/style.css?v=3">
+    <script src="/js/splash.js?v=3"></script>
 </head>
 
 <body>
@@ -68,11 +68,11 @@
                 </svg>
 
                 <div class="float-stack">
-                    <div class="float-card float-a">
-                        <img src="https://i.pravatar.cc/600?img=5" alt="A Greetie on Greets">
+                    <div class="depth-a">
+                        <figure class="depth" data-depth="park-selfie" data-pop="r" style="--ar:1600/900" aria-label="Friends in a park waving at the camera on a group video call"></figure>
                     </div>
-                    <div class="float-card float-b">
-                        <img src="https://i.pravatar.cc/600?img=11" alt="A Greetie on Greets">
+                    <div class="depth-b">
+                        <figure class="depth" data-depth="office-selfie" data-pop="l" style="--ar:1600/900" aria-label="A Greetie smiling into her phone camera at the start of a meet"></figure>
                     </div>
                     <div class="float-pill">
                         <img src="https://i.pravatar.cc/200?img=1" alt="">
@@ -140,6 +140,38 @@
         </div>
     </section>
 
+
+    <!-- ================= MOMENTS ================= -->
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="sec-head">
+                <span class="kicker">What a meet looks like</span>
+                <h2 class="h2">Real people,<br><span class="grad-text">real conversations</span></h2>
+                <p class="lead">A booked call is the closest thing to sitting down with someone. Move your cursor over the photos.</p>
+            </div>
+            <div class="moments">
+                <figure class="moment moment-1">
+                    <span class="tag-float" style="top:12%;left:-6%;"><span class="dot"></span>Live now</span>
+                    <div class="depth" data-depth="group-laptop" style="--ar:1066/1600" aria-label="Three friends gathered around a laptop, waving on a video call"></div>
+                    <div class="cap" id="cap1"></div>
+                </figure>
+                <figure class="moment moment-2">
+                    <div class="depth" data-depth="three-friends" data-pop="t" style="--ar:1600/1066" aria-label="Three friends laughing together outdoors"></div>
+                    <div class="cap" id="cap2"></div>
+                </figure>
+                <figure class="moment moment-3">
+                    <div class="depth" data-depth="phone-call" data-pop="l" style="--ar:1600/1200" aria-label="A man holding a phone on a video call with a smiling woman"></div>
+                    <div class="cap" id="cap3"></div>
+                </figure>
+                <figure class="moment moment-4">
+                    <span class="tag-float" style="bottom:22%;right:-4%;">30 min video meet</span>
+                    <div class="depth" data-depth="two-friends" style="--ar:1067/1600" aria-label="Two friends reacting to a call on a tablet"></div>
+                    <div class="cap" id="cap4"></div>
+                </figure>
+            </div>
+        </div>
+    </section>
+
     <!-- ================= 03 FEATURED ================= -->
     <section class="section band-green">
         <div class="container">
@@ -190,16 +222,19 @@
     <!-- ================= CTA ================= -->
     <section class="section" style="padding-top:0;">
         <div class="container">
-            <div class="band">
-                <h2 class="h2">Anyone can get paid to be met</h2>
-                <p>
-                    You do not need to be famous. If people want your time, whether that is a portfolio review,
-                    a language chat or an hour of honest advice, set a rate and take bookings today.
-                </p>
-                <div class="row gap-3" style="justify-content:center;flex-wrap:wrap;">
-                    <a href="/auth#join" class="btn btn-primary btn-lg">Create a Greetie account</a>
-                    <a href="/about" class="btn btn-ghost btn-lg">How it works</a>
+            <div class="band band-split">
+                <div>
+                    <h2 class="h2">Anyone can get paid to be met</h2>
+                    <p>
+                        You do not need to be famous. If people want your time, whether that is a portfolio review,
+                        a language chat or an hour of honest advice, set a rate and take bookings today.
+                    </p>
+                    <div class="row gap-3" style="justify-content:center;flex-wrap:wrap;">
+                        <a href="/auth#join" class="btn btn-primary btn-lg">Create a Greetie account</a>
+                        <a href="/about" class="btn btn-ghost btn-lg">How it works</a>
+                    </div>
                 </div>
+                <figure class="depth" data-depth="red-jacket" style="--ar:1600/1066" aria-label="A woman in a red jacket laughing at her phone"></figure>
             </div>
         </div>
     </section>
@@ -208,10 +243,11 @@
 
     <footer id="footer"></footer>
 
-    <script src="js/icons.js?v=2"></script>
-    <script src="js/data.js?v=2"></script>
-    <script src="js/app.js?v=2"></script>
-    <script src="js/home.js?v=2"></script>
+    <script src="js/icons.js?v=3"></script>
+    <script src="js/data.js?v=3"></script>
+    <script src="js/app.js?v=3"></script>
+    <script src="js/home.js?v=3"></script>
+    <script src="js/depth.js?v=3"></script>
 </body>
 
 </html>

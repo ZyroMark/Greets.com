@@ -3,6 +3,13 @@
    ============================================================ */
 
 document.addEventListener("DOMContentLoaded", function () {
+    var bar = el("callBar");
+    if (bar) {
+        bar.innerHTML = ["mic", "video", "flag"].map(function (n) {
+            return "<span>" + ico(n) + "</span>";
+        }).join("") + '<span class="end">' + ico("phoneOff") + "</span>";
+    }
+
     el("payNotice").innerHTML = ico("wallet") +
         "<span>Payment is taken when the Greetie accepts and held until the meet happens. " +
         "If they do not show up, you are refunded in full and nothing is deducted.</span>";

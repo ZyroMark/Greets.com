@@ -8,8 +8,23 @@ document.addEventListener("DOMContentLoaded", function () {
     renderSides();
     renderRules();
     renderFeatured();
+    renderMoments();
     watchMap();
 });
+
+/* ---------- Moments gallery captions ---------- */
+function renderMoments() {
+    var caps = [
+        ["users", "Group meets fit the whole family on one call"],
+        ["heart", "Fans who finally got their question answered"],
+        ["video", "Video from a phone, with nothing to install"],
+        ["clock", "The call ends on time, nobody has to watch the clock"]
+    ];
+    caps.forEach(function (c, i) {
+        var host = el("cap" + (i + 1));
+        if (host) host.innerHTML = ico(c[0]) + "<span>" + c[1] + "</span>";
+    });
+}
 
 function debounce(fn, wait) {
     var t;

@@ -48,6 +48,7 @@ Everything lives in `static_site/`:
 
 - `css/style.css` holds the whole design system, with breakpoints at 1040px, 800px and 540px.
 - `js/splash.js` loads in the head of every page. On a first visit it plays the logo intro, where the eye of the second "e" lights up and its beam sweeps across the word. After that, every page load shows the logo mark on white, breathing, wobbling and now and then turning away, with small bubbles popping up around it, until the page has loaded. Clearing `greets.introSeen` from local storage plays the intro again.
+- `js/depth.js` turns every `<figure class="depth" data-depth="NAME">` into a 2.5D photo card. A WebGL shader moves the photo by its depth map as the pointer moves (or drifts slowly on touch screens), and the nearest layer, a cutout, is drawn over the frame so it breaks out of the edges named in `data-pop`. The files live in `img/greets/`: `NAME.jpg` (colour graded), `NAME-depth.jpg` (white is near) and `NAME-fg.webp` (the cutout). Reduced motion shows the still photo.
 - `js/icons.js` defines the icon set and injects the sprite. Every page loads it first.
 - `js/data.js` holds the Greetie profiles, the meet lengths, the pricing function, the shared card renderer and the demo session and booking helpers.
 - `js/app.js` builds the navigation and footer on every page and provides the report dialog.

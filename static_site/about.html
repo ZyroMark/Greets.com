@@ -27,8 +27,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=2">
-    <script src="/js/splash.js?v=2"></script>
+    <link rel="stylesheet" href="css/style.css?v=3">
+    <script src="/js/splash.js?v=3"></script>
 </head>
 
 <body>
@@ -48,6 +48,7 @@
                 turns that into something simple. They set a price for their time, you book the length you
                 want, and the two of you talk.
             </p>
+            <figure class="depth about-photo" data-depth="three-friends" data-pop="t" style="--ar:1600/1066" aria-label="Three friends laughing together outdoors"></figure>
         </div>
     </header>
 
@@ -60,6 +61,7 @@
                 <h2 class="h2">Who it is for</h2>
             </div>
             <div class="bento" id="whoBento"></div>
+            <figure class="depth mt-12" data-depth="social" data-pop="t l" data-inset="9%" style="--ar:1600/1066;max-width:760px;margin-inline:auto;" aria-label="A desk with a #SOCIAL lightbox and an audience report"></figure>
         </div>
     </section>
 
@@ -123,8 +125,30 @@
                 <span class="num">04</span>
                 <div class="num-rule"></div>
                 <h2 class="h2">How you actually talk</h2>
+                <p class="lead">Calls open inside Greets. Two people, two tiles, and a clock that both of you can see.</p>
             </div>
-            <div class="bento" id="callsBento"></div>
+            <div class="call-demo mb-call" aria-label="Preview of a video meet on Greets">
+                <div class="call-demo-grid">
+                    <div class="call-demo-cell">
+                        <figure class="depth" data-depth="call-glasses" data-pop="t" data-inset="6%" style="--ar:846/489" aria-label="A smiling Greetie in glasses on a video meet"></figure>
+                        <span class="call-demo-label">Greetie</span>
+                    </div>
+                    <div class="call-demo-cell">
+                        <figure class="depth" data-depth="call-freckles" data-pop="t" data-inset="6%" style="--ar:848/491" aria-label="A fan on the other side of the video meet"></figure>
+                        <span class="call-demo-label">You</span>
+                    </div>
+                    <div class="call-demo-cell">
+                        <figure class="depth" data-depth="call-laugh" data-pop="t" data-inset="6%" style="--ar:846/489" aria-label="A Greetie laughing during a meet"></figure>
+                        <span class="call-demo-label">Greetie</span>
+                    </div>
+                    <div class="call-demo-cell">
+                        <figure class="depth" data-depth="call-office" data-pop="t" data-inset="6%" style="--ar:848/491" aria-label="A fan joining a meet from the office"></figure>
+                        <span class="call-demo-label">You</span>
+                    </div>
+                </div>
+                <div class="call-demo-bar" id="callBar"></div>
+            </div>
+            <div class="bento mt-12" id="callsBento"></div>
         </div>
     </section>
 
@@ -171,10 +195,11 @@
 
     <footer id="footer"></footer>
 
-    <script src="js/icons.js?v=2"></script>
-    <script src="js/data.js?v=2"></script>
-    <script src="js/app.js?v=2"></script>
-    <script src="js/about.js?v=2"></script>
+    <script src="js/icons.js?v=3"></script>
+    <script src="js/data.js?v=3"></script>
+    <script src="js/app.js?v=3"></script>
+    <script src="js/about.js?v=3"></script>
+    <script src="js/depth.js?v=3"></script>
 </body>
 
 </html>
