@@ -93,10 +93,13 @@ Because the public build has none of that yet, every page carries a preview noti
 
 ## Deployment
 
-The site is deployed on Vercel as a static build. `vercel.json` points the output directory at `static_site`, so nothing is compiled and every push to `main` publishes.
+The site is deployed on Vercel as a static build. `vercel.json` points the output directory at `static_site`, so nothing is compiled.
 
-To deploy from your own machine:
+The GitHub repository is not connected to Vercel, so pushing to `main` does not publish anything. Production only changes when someone deploys from the command line. To publish on every push instead, connect the repository under Settings, Git in the Vercel project.
+
+To deploy from your own machine, check a preview first, then promote to production:
 
 ```bash
-vercel --prod
+vercel deploy
+vercel deploy --prod
 ```
